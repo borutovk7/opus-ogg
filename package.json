@@ -1,0 +1,39 @@
+{
+  "name": "@boruto_vk7/opus-ogg",
+  "version": "1.2.0",
+  "description": "Ultra-fast Audio to OGG Opus converter for WhatsApp (iPhone) and Discord",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js",
+      "types": "./dist/types/index.d.ts"
+    }
+  },
+  "author": "eduh_dev021 (Borutovk7)",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "bin",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Borutovk7/opus-ogg.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.cjs.json && tsc -p tsconfig.esm.json && node -e \"const fs = require('fs'); if (!fs.existsSync('dist/cjs')) fs.mkdirSync('dist/cjs', {recursive:true}); if (!fs.existsSync('dist/esm')) fs.mkdirSync('dist/esm', {recursive:true}); fs.writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'})); fs.writeFileSync('dist/esm/package.json', JSON.stringify({type:'module'}));\"",
+    "test": "node test.mjs",
+    "prepublishOnly": "npm run build",
+    "postinstall": "node scripts/install-ffmpeg.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
